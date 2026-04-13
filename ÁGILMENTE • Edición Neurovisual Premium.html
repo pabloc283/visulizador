@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÁGILMENTE • Edición Neurovisual Premium</title>
+    <script src="./ÁGILMENTE • Edición Neurovisual Premium_files/saved_resource"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./ÁGILMENTE • Edición Neurovisual Premium_files/css2" rel="stylesheet">
+    <script src="./ÁGILMENTE • Edición Neurovisual Premium_files/lucide.js"></script>
+    <script src="./ÁGILMENTE • Edición Neurovisual Premium_files/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: rgba(14, 14, 14, 0.82);
+            --panel-solid: #101010;
+            --panel-soft: #171717;
+            --line: rgba(255, 255, 255, 0.09);
+            --text: #ece7dd;
+            --muted: #a7a29b;
+            --lima: #d4ff32;
+            --cian: #54f4ff;
+            --coral: #ff6b57;
+            --gold: #ffcf70;
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Merriweather', serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(84, 244, 255, 0.08), transparent 30%),
+                radial-gradient(circle at 80% 10%, rgba(212, 255, 50, 0.08), transparent 26%),
+                linear-gradient(180deg, #030303 0%, #080808 35%, #111111 100%);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .title-font, .ui-font {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 0;
+            z-index: 80;
+            background: linear-gradient(90deg, var(--lima), var(--cian), var(--coral));
+            box-shadow: 0 0 24px rgba(84, 244, 255, 0.45);
+        }
+
+        .noise-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+            z-index: -1;
+        }
+
+        .shell {
+            width: min(1220px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .glass {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+            padding: 72px 0 40px;
+            position: relative;
+        }
+
+        .hero-copy {
+            padding: 42px;
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(140deg, rgba(212, 255, 50, 0.09), transparent 36%, rgba(84, 244, 255, 0.07));
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border: 1px solid rgba(212, 255, 50, 0.32);
+            border-radius: 999px;
+            color: var(--lima);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 20px 0 18px;
+            font-size: clamp(4.2rem, 8vw, 7.8rem);
+            line-height: 0.88;
+            letter-spacing: -0.08em;
+        }
+
+        .hero h1 span {
+            color: var(--lima);
+            text-shadow: 0 0 28px rgba(212, 255, 50, 0.24);
+        }
+
+        .hero-lead {
+            max-width: 58ch;
+            color: #d7d1c6;
+            font-size: 1.15rem;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .metric-card {
+            padding: 18px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .metric-card strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .metric-card span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-radius: 999px;
+            padding: 15px 24px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: linear-gradient(90deg, var(--lima), var(--cian));
+            color: #051013;
+        }
+
+        .button-secondary {
+            border-color: rgba(255,255,255,0.16);
+            color: white;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            min-height: 680px;
+            overflow: hidden;
+        }
+
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            inset: auto -12% -24% auto;
+            width: 320px;
+            height: 320px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 107, 87, 0.20), transparent 70%);
+            pointer-events: none;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 18px;
+            z-index: 40;
+            margin: 8px auto 0;
+            border-radius: 999px;
+            padding: 10px 14px;
+            width: fit-content;
+            max-width: calc(100% - 32px);
+            overflow-x: auto;
+        }
+
+        .toc-list {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .toc-list a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #dbd6cd;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid transparent;
+        }
+
+        .toc-list a:hover,
+        .toc-list a.is-active {
+            border-color: rgba(84, 244, 255, 0.28);
+            color: white;
+            background: rgba(84, 244, 255, 0.08);
+        }
+
+        .section-block {
+            padding: 28px;
+            border-radius: var(--radius-xl);
+            margin-top: 34px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: end;
+            margin-bottom: 24px;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--coral);
+            text-transform: uppercase;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.18em;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0 0;
+            font-size: clamp(2rem, 3vw, 3.4rem);
+            letter-spacing: -0.05em;
+        }
+
+        .section-summary {
+            max-width: 34ch;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .intro-grid,
+        .chapter-grid,
+        .resource-grid,
+        .gallery-grid,
+        .insight-grid,
+        .timeline-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .intro-grid {
+            grid-template-columns: 1.35fr 0.65fr;
+        }
+
+        .chapter-grid {
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: start;
+        }
+
+        .resource-grid,
+        .gallery-grid,
+        .insight-grid,
+        .timeline-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .story-card,
+        .visual-card,
+        .insight-card,
+        .timeline-card,
+        .note-card,
+        .quote-card {
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .story-card p:last-child,
+        .visual-card p:last-child,
+        .insight-card p:last-child,
+        .timeline-card p:last-child,
+        .note-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .chapter-copy p,
+        .story-card p,
+        .timeline-card p,
+        .note-card p {
+            color: #d8d2c8;
+            font-size: 1.05rem;
+        }
+
+        .section-label {
+            font-family: 'Outfit', sans-serif;
+            color: var(--lima);
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .chapter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .chapter-badge strong {
+            color: var(--lima);
+            font-size: 1rem;
+        }
+
+        .infographic-panel {
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)),
+                linear-gradient(135deg, rgba(255, 107, 87, 0.10), rgba(84, 244, 255, 0.06));
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .infographic-panel h3,
+        .visual-card h3,
+        .story-card h3,
+        .timeline-card h3,
+        .insight-card h3,
+        .note-card h3,
+        .quote-card h3 {
+            margin: 0 0 14px;
+            font-size: 1.1rem;
+            letter-spacing: -0.03em;
+            color: white;
+        }
+
+        .quick-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .quick-list li {
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            gap: 12px;
+            align-items: start;
+            color: #ddd7ce;
+        }
+
+        .quick-list li span:first-child {
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.86rem;
+            background: rgba(212, 255, 50, 0.16);
+            color: var(--lima);
+        }
+
+        .stat-row {
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-bar {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(0,0,0,0.26);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .stat-bar strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .stat-track {
+            height: 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--lima), var(--cian));
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(212, 255, 50, 0.11);
+            color: var(--lima);
+            border: 1px solid rgba(212, 255, 50, 0.22);
+        }
+
+        .pull-quote {
+            margin-top: 18px;
+            padding: 18px 20px;
+            border-left: 3px solid var(--coral);
+            color: #fff;
+            font-size: 1.04rem;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .visual-frame {
+            border-radius: 24px;
+            padding: 20px;
+            min-height: 320px;
+            background: radial-gradient(circle at top, rgba(84, 244, 255, 0.08), transparent 45%), #0d0d0d;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+
+        .visual-caption {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .chapter-aside {
+            display: grid;
+            gap: 20px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .data-point {
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .data-point strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            color: var(--cian);
+        }
+
+        .data-point span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(255, 107, 87, 0.10), rgba(255,255,255,0.03));
+        }
+
+        .quote-card blockquote {
+            margin: 0;
+            font-size: 1.18rem;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .quote-card cite {
+            display: block;
+            margin-top: 16px;
+            color: var(--gold);
+            font-style: normal;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+
+        .footer {
+            padding: 48px 0 72px;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px 24px;
+            border-radius: 24px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1080px) {
+            .hero,
+            .intro-grid,
+            .chapter-grid,
+            .resource-grid,
+            .gallery-grid,
+            .insight-grid,
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .shell {
+                width: min(100% - 20px, 1220px);
+            }
+
+            .hero-copy,
+            .section-block,
+            .hero-visual {
+                padding: 22px;
+            }
+
+            .hero-meta,
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+
+            .section-heading {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .sticky-nav {
+                top: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                color: #111111;
+            }
+
+            .progress-bar,
+            .sticky-nav,
+            .button,
+            .noise-layer {
+                display: none !important;
+            }
+
+            .glass,
+            .story-card,
+            .visual-card,
+            .insight-card,
+            .timeline-card,
+            .note-card,
+            .quote-card,
+            .infographic-panel,
+            .data-point,
+            .metric-card {
+                background: #ffffff !important;
+                color: #111111 !important;
+                box-shadow: none !important;
+                border-color: rgba(0,0,0,0.12) !important;
+            }
+
+            .section-heading h2,
+            .hero h1,
+            .hero h1 span,
+            .infographic-panel h3,
+            .quote-card blockquote,
+            .chapter-badge,
+            .chapter-badge strong,
+            .metric-card strong,
+            .data-point strong,
+            .story-card h3,
+            .visual-card h3,
+            .timeline-card h3,
+            .insight-card h3,
+            .note-card h3,
+            .quote-card h3 {
+                color: #111111 !important;
+                text-shadow: none !important;
+            }
+
+            .hero,
+            .section-block,
+            .chapter-grid,
+            .story-card,
+            .visual-card,
+            .insight-card,
+            .timeline-card,
+            .note-card,
+            .quote-card,
+            .infographic-panel {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.h-4{height:1rem}.w-4{width:1rem}</style></head>
+<body>
+    <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+    <div class="noise-layer"></div>
+
+    <div id="pdf-root">
+        <header class="shell hero">
+            <div class="hero-copy glass reveal is-visible">
+                <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain-circuit" aria-hidden="true" class="lucide lucide-brain-circuit w-4 h-4"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M9 13a4.5 4.5 0 0 0 3-4"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 0 1 2 2v1"></path><path d="M12 8h8"></path><path d="M16 8V5a2 2 0 0 1 2-2"></path><circle cx="16" cy="13" r=".5"></circle><circle cx="18" cy="3" r=".5"></circle><circle cx="20" cy="21" r=".5"></circle><circle cx="20" cy="8" r=".5"></circle></svg> Neuroedición premium</span>
+                <h1>ÁGIL<span>MENTE</span></h1>
+                <p class="hero-lead">Una versión reorganizada para lectura larga: más clara, más visual y con una narrativa editorial que convierte cada capítulo en una experiencia de exploración cerebral.</p>
+
+                <div class="hero-meta">
+                    <div class="metric-card">
+                        <strong>7 bloques</strong>
+                        <span>portada, mapa, prólogo y capítulos clave</span>
+                    </div>
+                    <div class="metric-card">
+                        <strong>3 capas</strong>
+                        <span>lectura, técnica e infografía en cada tramo</span>
+                    </div>
+                    <div class="metric-card">
+                        <strong>PDF-ready</strong>
+                        <span>estructura limpia para exportación y lectura móvil</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#indice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down" aria-hidden="true" class="lucide lucide-arrow-down"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg> Empezar lectura</a>
+                    <button class="button button-secondary" type="button" onclick="generarPDF()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Exportar PDF</button>
+                </div>
+            </div>
+
+            <div class="hero-visual glass reveal is-visible">
+                <div class="visual-frame">
+                    <svg viewBox="0 0 640 760" role="img" aria-label="Ilustración abstracta del cerebro y la creatividad" width="100%" height="100%">
+                        <defs>
+                            <lineargradient id="ringA" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#d4ff32"></stop>
+                                <stop offset="100%" stop-color="#54f4ff"></stop>
+                            </lineargradient>
+                            <lineargradient id="ringB" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff6b57"></stop>
+                                <stop offset="100%" stop-color="#ffcf70"></stop>
+                            </lineargradient>
+                            <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <fegaussianblur stdDeviation="18" result="blur"></fegaussianblur>
+                                <femerge>
+                                    <femergenode in="blur"></femergenode>
+                                    <femergenode in="SourceGraphic"></femergenode>
+                                </femerge>
+                            </filter>
+                        </defs>
+                        <rect width="640" height="760" rx="40" fill="#0d0d0d"></rect>
+                        <circle cx="496" cy="138" r="92" fill="#54f4ff" opacity="0.08"></circle>
+                        <circle cx="156" cy="640" r="108" fill="#ff6b57" opacity="0.08"></circle>
+                        <g transform="translate(86 94)">
+                            <path d="M174 70C115 70 70 115 70 172c0 32 13 61 35 81-4 46 15 76 53 90 18 7 30 20 37 41 6-23 19-36 39-42 38-12 57-42 54-89 25-20 39-50 39-83 0-57-47-100-107-100-26 0-51 8-70 23-18-14-42-21-70-21Z" fill="none" stroke="url(#ringA)" stroke-width="16" filter="url(#blurGlow)"></path>
+                            <path d="M195 108c-19 22-31 48-33 77m31-55c28-8 57-4 86 12m-149 67c18 13 38 22 61 26m6-113c-5 26-6 52-3 79m-84-7c1 27 9 50 26 69m61-48c21 6 42 7 63 2m-42 33c17 17 29 38 35 64" fill="none" stroke="#ece7dd" stroke-linecap="round" stroke-width="6" opacity="0.9"></path>
+                            <circle cx="194" cy="170" r="14" fill="#d4ff32"></circle>
+                            <circle cx="278" cy="154" r="12" fill="#54f4ff"></circle>
+                            <circle cx="169" cy="245" r="11" fill="#ff6b57"></circle>
+                            <circle cx="247" cy="247" r="14" fill="#ffcf70"></circle>
+                            <path d="M353 228c38 17 68 48 88 92" stroke="url(#ringB)" stroke-width="12" fill="none" stroke-linecap="round"></path>
+                            <path d="M343 300c30 6 52 22 66 46" stroke="#ece7dd" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"></path>
+                        </g>
+                        <g transform="translate(66 536)">
+                            <rect x="0" y="0" width="508" height="126" rx="24" fill="#111111" stroke="rgba(255,255,255,0.15)"></rect>
+                            <text x="34" y="42" fill="#d4ff32" font-family="Outfit, sans-serif" font-size="18" letter-spacing="2">MAPA DE EXPERIENCIA</text>
+                            <text x="34" y="78" fill="#ece7dd" font-family="Merriweather, serif" font-size="26">Curiosidad → Atención → Emoción → Aprendizaje</text>
+                            <path d="M44 98H466" stroke="#2a2a2a" stroke-width="4"></path>
+                            <circle cx="80" cy="98" r="10" fill="#d4ff32"></circle>
+                            <circle cx="212" cy="98" r="10" fill="#54f4ff"></circle>
+                            <circle cx="332" cy="98" r="10" fill="#ff6b57"></circle>
+                            <circle cx="450" cy="98" r="10" fill="#ffcf70"></circle>
+                        </g>
+                    </svg>
+                </div>
+                <p class="visual-caption">Imagen editorial embebida: reemplaza el icono inicial por una composición cerebral más rica y lista para exportación PDF sin depender de imágenes externas.</p>
+            </div>
+        </header>
+
+        <nav class="sticky-nav glass" id="indice">
+            <ul class="toc-list" id="toc-list"><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#mapa" class="is-active">Mapa del libro</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#prologo" class="">Prólogo</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#galeria" class="">Recursos visuales</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#sentidos" class="">Los sentidos</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#atencion" class="">La atención</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#emociones" class="">Las emociones</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#aprender" class="">Aprender</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#extras" class="">Notas editoriales</a></li><li><a href="file:///Users/pablominaguzman/Downloads/CODEX/output/agilmente-premium.html#bibliografia">Bibliografía</a></li></ul>
+        </nav>
+
+        <main class="shell">
+            <section class="section-block glass reveal is-visible" id="mapa" data-toc="Mapa del libro">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map" aria-hidden="true" class="lucide lucide-map"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg> Arquitectura editorial</span>
+                        <h2>El contenido ahora tiene recorrido</h2>
+                    </div>
+                    <p class="section-summary">Reorganicé la página en módulos más legibles: primero orientación, luego contexto, después técnica e infografía por capítulo.</p>
+                </div>
+
+                <div class="timeline-grid">
+                    <article class="timeline-card">
+                        <span class="section-label">01 · Entrada</span>
+                        <h3>Portada + promesa</h3>
+                        <p>La portada se convierte en un manifiesto visual con métricas, CTA claro y una gran pieza ilustrada que eleva la percepción del documento.</p>
+                    </article>
+                    <article class="timeline-card">
+                        <span class="section-label">02 · Navegación</span>
+                        <h3>Índice pegajoso</h3>
+                        <p>El lector ya no cae en un scroll caótico: puede saltar directo a prólogo, sentidos, atención, emociones, aprendizaje o bibliografía.</p>
+                    </article>
+                    <article class="timeline-card">
+                        <span class="section-label">03 · Lectura larga</span>
+                        <h3>Capítulos en dos capas</h3>
+                        <p>Cada bloque combina texto narrativo con un lateral visual que contiene técnica, microdatos y una infografía fácil de escanear.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="prologo" data-toc="Prólogo">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open-text" aria-hidden="true" class="lucide lucide-book-open-text"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg> Apertura</span>
+                        <h2>Prólogo</h2>
+                    </div>
+                    <p class="section-summary">Mantiene la idea del “spa cerebral”, pero la presenta con soporte visual y una lectura más escalonada.</p>
+                </div>
+
+                <div class="intro-grid">
+                    <article class="story-card">
+                        <span class="chapter-badge"><strong>P</strong> Activación inicial</span>
+                        <p>Los avances tecnológicos realizados en las últimas décadas en el campo de las neurociencias transformaron nuestra manera de comprender la mente. El punto central no es solo que hoy sabemos más del cerebro: también sabemos que puede entrenarse, adaptarse y rediseñar parte de sus hábitos.</p>
+                        <p><strong>ÁgilMente</strong> funciona mejor cuando se lee como una invitación práctica. No propone teoría aislada, sino ejercicios para recuperar claridad, energía creativa y una relación más consciente con la atención.</p>
+                        <div class="pull-quote">“AgilMente es una invitación a un spa cerebral para que aprendas a cuidar, mimar y volver a poner tu mente y creatividad en plena forma.”</div>
+                        <div class="tag-group">
+                            <span class="tag">Neuroplasticidad</span>
+                            <span class="tag">Creatividad</span>
+                            <span class="tag">Entrenamiento mental</span>
+                        </div>
+                    </article>
+
+                    <aside class="chapter-aside">
+                        <div class="infographic-panel">
+                            <h3>Ideas nucleares</h3>
+                            <ul class="quick-list">
+                                <li><span>1</span><span>La mente cambia con el uso: la plasticidad no es excepción, es la regla.</span></li>
+                                <li><span>2</span><span>La creatividad no es un don fijo; responde a contextos, hábitos y práctica.</span></li>
+                                <li><span>3</span><span>El bienestar cognitivo depende tanto del descanso como del desafío.</span></li>
+                            </ul>
+                        </div>
+                        <div class="visual-card">
+                            <h3>Infografía · Circuito base</h3>
+                            <div class="visual-frame">
+                                <svg viewBox="0 0 520 320" width="100%" height="100%" aria-label="Infografía del circuito cerebral base">
+                                    <rect x="0" y="0" width="520" height="320" rx="26" fill="#0f0f0f"></rect>
+                                    <text x="32" y="42" fill="#d4ff32" font-family="Outfit, sans-serif" font-size="18" letter-spacing="2">CIRCUITO BASE</text>
+                                    <path d="M84 168C126 112 183 84 255 84s133 31 180 84" fill="none" stroke="#54f4ff" stroke-width="10" stroke-linecap="round"></path>
+                                    <path d="M86 170c44 60 101 90 169 90s126-29 181-90" fill="none" stroke="#ff6b57" stroke-width="10" stroke-linecap="round"></path>
+                                    <circle cx="126" cy="168" r="18" fill="#d4ff32"></circle>
+                                    <circle cx="255" cy="84" r="18" fill="#54f4ff"></circle>
+                                    <circle cx="255" cy="258" r="18" fill="#ffcf70"></circle>
+                                    <circle cx="392" cy="168" r="18" fill="#ff6b57"></circle>
+                                    <text x="82" y="202" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Curiosidad</text>
+                                    <text x="222" y="62" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Atención</text>
+                                    <text x="219" y="295" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Práctica</text>
+                                    <text x="356" y="202" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Insight</text>
+                                </svg>
+                            </div>
+                            <p class="visual-caption">Reemplaza la antigua caja simple de 4 columnas por una visualización editorial más compacta.</p>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="galeria" data-toc="Recursos visuales">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gallery-vertical-end" aria-hidden="true" class="lucide lucide-gallery-vertical-end"><path d="M7 2h10"></path><path d="M5 6h14"></path><rect width="18" height="12" x="3" y="10" rx="2"></rect></svg> Nuevas imágenes</span>
+                        <h2>Galería de apoyo visual</h2>
+                    </div>
+                    <p class="section-summary">Añadí piezas SVG embebidas para que el documento tenga imágenes reales dentro del código, sin dependencias externas ni problemas al exportar.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <article class="visual-card">
+                        <h3>Radar creativo</h3>
+                        <div class="visual-frame">
+                            <svg viewBox="0 0 300 240" width="100%" height="100%" aria-label="Radar creativo">
+                                <rect width="300" height="240" rx="24" fill="#0e0e0e"></rect>
+                                <g transform="translate(150 120)">
+                                    <polygon points="0,-76 66,-22 41,62 -41,62 -66,-22" fill="rgba(84,244,255,0.12)" stroke="#54f4ff" stroke-width="2"></polygon>
+                                    <polygon points="0,-54 38,-14 25,38 -25,38 -38,-14" fill="rgba(212,255,50,0.16)" stroke="#d4ff32" stroke-width="2"></polygon>
+                                    <circle r="76" fill="none" stroke="#272727"></circle>
+                                    <circle r="54" fill="none" stroke="#272727"></circle>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="visual-caption">Sirve como imagen de síntesis para bloques de creatividad y evaluación personal.</p>
+                    </article>
+                    <article class="visual-card">
+                        <h3>Ruta sensorial</h3>
+                        <div class="visual-frame">
+                            <svg viewBox="0 0 300 240" width="100%" height="100%" aria-label="Ruta sensorial">
+                                <rect width="300" height="240" rx="24" fill="#0e0e0e"></rect>
+                                <path d="M34 186C72 120 98 88 150 82c50-6 70 22 118-26" fill="none" stroke="#54f4ff" stroke-width="8" stroke-linecap="round"></path>
+                                <path d="M34 190C72 156 99 141 151 141c47 0 76 17 117-25" fill="none" stroke="#ff6b57" stroke-width="8" stroke-linecap="round" opacity="0.84"></path>
+                                <circle cx="48" cy="188" r="10" fill="#d4ff32"></circle>
+                                <circle cx="115" cy="110" r="10" fill="#54f4ff"></circle>
+                                <circle cx="184" cy="112" r="10" fill="#ffcf70"></circle>
+                                <circle cx="253" cy="82" r="10" fill="#ff6b57"></circle>
+                            </svg>
+                        </div>
+                        <p class="visual-caption">Buena para presentar cómo los sentidos disparan asociaciones e ideas nuevas.</p>
+                    </article>
+                    <article class="visual-card">
+                        <h3>Memoria en capas</h3>
+                        <div class="visual-frame">
+                            <svg viewBox="0 0 300 240" width="100%" height="100%" aria-label="Memoria en capas">
+                                <rect width="300" height="240" rx="24" fill="#0e0e0e"></rect>
+                                <rect x="46" y="54" width="208" height="34" rx="12" fill="#d4ff32" opacity="0.85"></rect>
+                                <rect x="66" y="102" width="168" height="34" rx="12" fill="#54f4ff" opacity="0.85"></rect>
+                                <rect x="86" y="150" width="128" height="34" rx="12" fill="#ff6b57" opacity="0.85"></rect>
+                            </svg>
+                        </div>
+                        <p class="visual-caption">Aporta una imagen simple para el capítulo de aprendizaje y retención.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="sentidos" data-toc="Los sentidos">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="eye" aria-hidden="true" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg> Capítulo 04</span>
+                        <h2>Los sentidos</h2>
+                    </div>
+                    <p class="section-summary">Ahora el capítulo no solo enuncia conceptos: muestra cómo cada sentido interviene y qué práctica activa propone.</p>
+                </div>
+
+                <div class="chapter-grid">
+                    <article class="chapter-copy">
+                        <span class="chapter-badge"><strong>04</strong> Percepción encarnada</span>
+                        <p>Los sentidos son la puerta de entrada al mundo. El cerebro no recibe “realidad pura”: arma una interpretación con señales eléctricas, memorias previas y filtros emocionales. Por eso entrenar la observación modifica la calidad de lo que percibimos y, en consecuencia, la calidad de las ideas que generamos.</p>
+                        <p>Cuando la percepción se vuelve automática, la creatividad se achata. Cuando recuperamos la exploración sensorial, aparecen asociaciones menos obvias, más ricas y más memorables.</p>
+
+                        <div class="story-card">
+                            <span class="section-label">Técnica mejorada</span>
+                            <h3>Paseo sensorial 2.0</h3>
+                            <ul class="quick-list">
+                                <li><span>1</span><span>Salí 15 minutos sin teléfono ni auriculares.</span></li>
+                                <li><span>2</span><span>Dedicá bloques cortos a vista, oído, olfato y tacto por separado.</span></li>
+                                <li><span>3</span><span>Al volver, anotá cinco asociaciones inesperadas.</span></li>
+                                <li><span>4</span><span>Repetí cuatro veces por semana para entrenar sensibilidad creativa.</span></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <aside class="chapter-aside">
+                        <div class="infographic-panel">
+                            <h3>Infografía sensorial</h3>
+                            <div class="stat-row">
+                                <div class="stat-bar"><strong>Visión · construcción de escena</strong><div class="stat-track"><div class="stat-fill" style="width: 84%"></div></div></div>
+                                <div class="stat-bar"><strong>Oído · tono y ambiente</strong><div class="stat-track"><div class="stat-fill" style="width: 63%"></div></div></div>
+                                <div class="stat-bar"><strong>Olfato · memoria afectiva</strong><div class="stat-track"><div class="stat-fill" style="width: 71%"></div></div></div>
+                                <div class="stat-bar"><strong>Tacto · pensamiento matérico</strong><div class="stat-track"><div class="stat-fill" style="width: 58%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="visual-card">
+                            <h3>Imagen embebida · Órbita sensorial</h3>
+                            <div class="visual-frame">
+                                <svg viewBox="0 0 380 320" width="100%" height="100%" aria-label="Órbita sensorial">
+                                    <rect width="380" height="320" rx="28" fill="#0f0f0f"></rect>
+                                    <circle cx="190" cy="160" r="90" fill="none" stroke="#252525" stroke-width="2"></circle>
+                                    <circle cx="190" cy="160" r="60" fill="none" stroke="#252525" stroke-width="2"></circle>
+                                    <circle cx="190" cy="160" r="22" fill="#d4ff32"></circle>
+                                    <circle cx="190" cy="52" r="14" fill="#54f4ff"></circle>
+                                    <circle cx="305" cy="160" r="14" fill="#ff6b57"></circle>
+                                    <circle cx="190" cy="266" r="14" fill="#ffcf70"></circle>
+                                    <circle cx="74" cy="160" r="14" fill="#ece7dd"></circle>
+                                    <path d="M190 52A108 108 0 0 1 305 160" stroke="#54f4ff" stroke-width="7" fill="none"></path>
+                                    <path d="M305 160A108 108 0 0 1 190 266" stroke="#ff6b57" stroke-width="7" fill="none"></path>
+                                    <path d="M190 266A108 108 0 0 1 74 160" stroke="#ffcf70" stroke-width="7" fill="none"></path>
+                                    <path d="M74 160A108 108 0 0 1 190 52" stroke="#d4ff32" stroke-width="7" fill="none"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="atencion" data-toc="La atención">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="focus" aria-hidden="true" class="lucide lucide-focus"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg> Capítulo 05</span>
+                        <h2>La atención</h2>
+                    </div>
+                    <p class="section-summary">Se ordenó el capítulo para que el lector vea el problema, la práctica y el resultado esperado en el mismo bloque.</p>
+                </div>
+
+                <div class="chapter-grid">
+                    <article class="chapter-copy">
+                        <span class="chapter-badge"><strong>05</strong> Foco como recurso escaso</span>
+                        <p>La atención es uno de los activos más vulnerables del siglo XXI. Sin foco sostenido, el cerebro salta entre estímulos y consume energía en fragmentos. Con foco deliberado, en cambio, puede profundizar, conectar y producir hallazgos con más densidad.</p>
+                        <p>Ordené esta sección para que la lectura avance desde el diagnóstico hasta la ejecución. Primero entendés por qué tu atención se dispersa; después ves qué hacer hoy mismo para recuperarla.</p>
+
+                        <div class="story-card">
+                            <span class="section-label">Técnica mejorada</span>
+                            <h3>25 minutos de flow creativo</h3>
+                            <ul class="quick-list">
+                                <li><span>1</span><span>Elegí un solo desafío creativo y definí un output concreto.</span></li>
+                                <li><span>2</span><span>Activá 25 minutos de foco total, sin notificaciones ni multitarea.</span></li>
+                                <li><span>3</span><span>Tomá 5 minutos de descanso activo y volvés a entrar.</span></li>
+                                <li><span>4</span><span>Al cerrar la sesión, registrá ideas, decisiones y bloqueos.</span></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <aside class="chapter-aside">
+                        <div class="visual-card">
+                            <h3>Panel de foco</h3>
+                            <div class="data-grid">
+                                <div class="data-point"><strong>01</strong><span>tarea prioritaria</span></div>
+                                <div class="data-point"><strong>25'</strong><span>bloque intenso</span></div>
+                                <div class="data-point"><strong>05'</strong><span>recuperación activa</span></div>
+                                <div class="data-point"><strong>04x</strong><span>ciclos sugeridos</span></div>
+                            </div>
+                        </div>
+                        <div class="infographic-panel">
+                            <h3>Infografía · Escalera de flow</h3>
+                            <div class="visual-frame">
+                                <svg viewBox="0 0 380 300" width="100%" height="100%" aria-label="Escalera de flow">
+                                    <rect width="380" height="300" rx="28" fill="#0e0e0e"></rect>
+                                    <rect x="54" y="210" width="74" height="42" rx="14" fill="#1f1f1f" stroke="#54f4ff"></rect>
+                                    <rect x="126" y="166" width="74" height="86" rx="14" fill="#1f1f1f" stroke="#54f4ff"></rect>
+                                    <rect x="198" y="118" width="74" height="134" rx="14" fill="#1f1f1f" stroke="#54f4ff"></rect>
+                                    <rect x="270" y="72" width="74" height="180" rx="14" fill="#1f1f1f" stroke="#d4ff32"></rect>
+                                    <text x="72" y="235" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Inicio</text>
+                                    <text x="140" y="196" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Foco</text>
+                                    <text x="210" y="152" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Ritmo</text>
+                                    <text x="288" y="106" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Flow</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="emociones" data-toc="Las emociones">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" class="lucide lucide-heart"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg> Capítulo 06</span>
+                        <h2>Las emociones</h2>
+                    </div>
+                    <p class="section-summary">El texto deja de aparecer como un bloque único y gana contraste entre emoción, amenaza y reapertura creativa.</p>
+                </div>
+
+                <div class="chapter-grid">
+                    <article class="chapter-copy">
+                        <span class="chapter-badge"><strong>06</strong> Motor afectivo</span>
+                        <p>Las emociones no son enemigas de la razón. Funcionan como señales de relevancia: preparan al cuerpo, orientan la interpretación y empujan decisiones. El problema no es sentir, sino quedar atrapado en un solo marco emocional.</p>
+                        <p>La reorganización visual de este capítulo busca que el lector vea con claridad el cambio de estado: de amenaza a curiosidad, de cierre a exploración.</p>
+
+                        <div class="story-card">
+                            <span class="section-label">Técnica mejorada</span>
+                            <h3>Reetiquetado emocional 2.0</h3>
+                            <ul class="quick-list">
+                                <li><span>1</span><span>Cuando aparezca frustración, frená 30 segundos.</span></li>
+                                <li><span>2</span><span>Nombrá el estado sin dramatizar: “Esto es activación, no derrota”.</span></li>
+                                <li><span>3</span><span>Cambiá el marco a curiosidad: “¿Qué me está mostrando esto?”.</span></li>
+                                <li><span>4</span><span>Retomá la tarea con una microacción concreta de avance.</span></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <aside class="chapter-aside">
+                        <div class="quote-card">
+                            <h3>Lectura rápida</h3>
+                            <blockquote>Cuando la emoción cambia de etiqueta, el cerebro deja de protegerse y vuelve a explorar.</blockquote>
+                            <cite>Resumen del capítulo</cite>
+                        </div>
+                        <div class="infographic-panel">
+                            <h3>Infografía · Apertura emocional</h3>
+                            <div class="visual-frame">
+                                <svg viewBox="0 0 380 300" width="100%" height="100%" aria-label="Apertura emocional">
+                                    <rect width="380" height="300" rx="28" fill="#0f0f0f"></rect>
+                                    <path d="M54 210C84 154 117 126 162 126s78 28 108 84" stroke="#ff6b57" stroke-width="12" fill="none" stroke-linecap="round"></path>
+                                    <path d="M109 220c20-34 43-52 79-52s58 17 82 52" stroke="#d4ff32" stroke-width="12" fill="none" stroke-linecap="round"></path>
+                                    <circle cx="108" cy="116" r="18" fill="#ff6b57"></circle>
+                                    <circle cx="190" cy="82" r="20" fill="#54f4ff"></circle>
+                                    <circle cx="272" cy="116" r="18" fill="#d4ff32"></circle>
+                                    <text x="78" y="256" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Miedo</text>
+                                    <text x="170" y="256" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Pausa</text>
+                                    <text x="246" y="256" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Curiosidad</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="aprender" data-toc="Aprender">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg> Capítulo 07</span>
+                        <h2>Aprender</h2>
+                    </div>
+                    <p class="section-summary">El cierre se ordena como un sistema: comprender, explicar, revisar y fijar conocimiento.</p>
+                </div>
+
+                <div class="chapter-grid">
+                    <article class="chapter-copy">
+                        <span class="chapter-badge"><strong>07</strong> Plasticidad aplicada</span>
+                        <p>Aprender no es acumular información: es modificar la arquitectura de conexiones que usamos para percibir, recordar y actuar. La lectura larga necesitaba un cierre más claro y más accionable, por eso esta sección ahora termina con una secuencia de consolidación muy visible.</p>
+                        <p>En vez de cerrar con texto corrido, el capítulo termina con una práctica que fuerza comprensión profunda: explicar, simplificar y volver a escuchar.</p>
+
+                        <div class="story-card">
+                            <span class="section-label">Técnica final</span>
+                            <h3>Enseña para aprender 3.0</h3>
+                            <ul class="quick-list">
+                                <li><span>1</span><span>Elegí una técnica o idea de cualquier capítulo.</span></li>
+                                <li><span>2</span><span>Explicásela a otra persona o grabate dentro de las próximas 24 horas.</span></li>
+                                <li><span>3</span><span>Volvé a escuchar tu explicación al día siguiente.</span></li>
+                                <li><span>4</span><span>Reorganizá lo complejo hasta volverlo nítido y enseñable.</span></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <aside class="chapter-aside">
+                        <div class="infographic-panel">
+                            <h3>Secuencia de fijación</h3>
+                            <div class="stat-row">
+                                <div class="stat-bar"><strong>Comprender</strong><div class="stat-track"><div class="stat-fill" style="width: 72%"></div></div></div>
+                                <div class="stat-bar"><strong>Explicar</strong><div class="stat-track"><div class="stat-fill" style="width: 81%"></div></div></div>
+                                <div class="stat-bar"><strong>Escuchar</strong><div class="stat-track"><div class="stat-fill" style="width: 67%"></div></div></div>
+                                <div class="stat-bar"><strong>Simplificar</strong><div class="stat-track"><div class="stat-fill" style="width: 88%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="visual-card">
+                            <h3>Imagen embebida · Pirámide de retención</h3>
+                            <div class="visual-frame">
+                                <svg viewBox="0 0 380 300" width="100%" height="100%" aria-label="Pirámide de retención">
+                                    <rect width="380" height="300" rx="28" fill="#0f0f0f"></rect>
+                                    <polygon points="190,48 314,240 66,240" fill="#111" stroke="#54f4ff" stroke-width="3"></polygon>
+                                    <path d="M118 160h144" stroke="#54f4ff" stroke-width="3"></path>
+                                    <path d="M94 200h192" stroke="#d4ff32" stroke-width="3"></path>
+                                    <text x="160" y="92" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Entender</text>
+                                    <text x="164" y="152" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Practicar</text>
+                                    <text x="170" y="192" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Explicar</text>
+                                    <text x="166" y="232" fill="#ece7dd" font-family="Outfit, sans-serif" font-size="14">Integrar</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="extras" data-toc="Notas editoriales">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout-dashboard" aria-hidden="true" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg> Qué se mejoró</span>
+                        <h2>Orden editorial aplicado al código</h2>
+                    </div>
+                    <p class="section-summary">Este bloque deja explícito qué partes del HTML fueron corregidas para que te resulte más fácil seguir iterando.</p>
+                </div>
+
+                <div class="insight-grid">
+                    <article class="insight-card">
+                        <h3>Jerarquía</h3>
+                        <p>Separé portada, mapa, galería y capítulos. Antes el contenido saltaba directo entre bloques sin una lógica visual clara.</p>
+                    </article>
+                    <article class="insight-card">
+                        <h3>Imágenes reales en el código</h3>
+                        <p>Agregué ilustraciones SVG embebidas, así el documento ya tiene imagen editorial propia y no solo iconos sueltos.</p>
+                    </article>
+                    <article class="insight-card">
+                        <h3>Infografías coherentes</h3>
+                        <p>Las infografías ahora siguen un sistema común: barras, órbitas, escalones, pirámides y paneles con más orden visual.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block glass reveal is-visible" id="bibliografia" data-toc="Bibliografía">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="library" aria-hidden="true" class="lucide lucide-library"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg> Cierre</span>
+                        <h2>Bibliografía base</h2>
+                    </div>
+                    <p class="section-summary">Mantengo la bibliografía como cierre, pero con formato más limpio y preparado para futura ampliación con referencias completas.</p>
+                </div>
+
+                <div class="resource-grid">
+                    <article class="note-card">
+                        <h3>Autores y líneas</h3>
+                        <p>Ackerman, De Bono, Dawkins, Kandel, LeDoux, Pink, Ratey, Yuste y artículos científicos publicados entre 1995 y 2011.</p>
+                    </article>
+                    <article class="note-card">
+                        <h3>Próximo nivel</h3>
+                        <p>Si querés volverlo un documento académico o comercial, acá conviene sumar referencias completas con DOI o URL.</p>
+                    </article>
+                    <article class="note-card">
+                        <h3>Salida técnica</h3>
+                        <p>El HTML quedó listo para seguir ampliando capítulos 1–3 sin tocar la estructura principal ni romper la exportación a PDF.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer shell">
+            <div class="footer-inner glass">
+                <div>ÁGILMENTE · edición neurovisual premium · portada + imágenes SVG + infografías ordenadas</div>
+                <div class="ui-font">Diseño listo para seguir completando capítulos faltantes</div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const progressBar = document.getElementById('progress-bar');
+        const tocList = document.getElementById('toc-list');
+        const sections = [...document.querySelectorAll('[data-toc]')];
+        const reveals = document.querySelectorAll('.reveal');
+
+        function updateProgressBar() {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+        }
+
+        function buildTOC() {
+            sections.forEach((section) => {
+                const item = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = '#' + section.id;
+                link.textContent = section.dataset.toc;
+                item.appendChild(link);
+                tocList.appendChild(item);
+            });
+        }
+
+        function activateCurrentSection() {
+            const scrollY = window.scrollY + 140;
+            let currentId = sections[0]?.id;
+
+            sections.forEach((section) => {
+                if (scrollY >= section.offsetTop) currentId = section.id;
+            });
+
+            document.querySelectorAll('#toc-list a').forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+            });
+        }
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.12 });
+
+        reveals.forEach((item) => revealObserver.observe(item));
+        buildTOC();
+        updateProgressBar();
+        activateCurrentSection();
+
+        window.addEventListener('scroll', () => {
+            updateProgressBar();
+            activateCurrentSection();
+        });
+
+        function generarPDF() {
+            const button = document.querySelector('button[onclick="generarPDF()"]');
+            const original = button.innerHTML;
+            button.innerHTML = '<i data-lucide="loader-circle" class="animate-spin"></i> Generando PDF...';
+            button.disabled = true;
+            lucide.createIcons();
+
+            const opt = {
+                margin: [8, 8, 8, 8],
+                filename: 'Agilmente_Edicion_Neurovisual_Premium.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(document.getElementById('pdf-root')).save().then(() => {
+                button.innerHTML = original;
+                button.disabled = false;
+                lucide.createIcons();
+            }).catch(() => {
+                button.innerHTML = original;
+                button.disabled = false;
+                lucide.createIcons();
+            });
+        }
+    </script>
+
+
+</body></html>
